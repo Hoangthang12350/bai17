@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập T3 - Lọc danh sách</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input {
+            padding: 8px;
+            width: 250px;
+            margin-bottom: 10px;
+        }
+        li {
+            padding: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Bài tập T3: Lọc danh sách</h2>
+
+    <!-- Ô tìm kiếm -->
+    <input 
+        type="text" 
+        id="search" 
+        placeholder="Nhập để tìm..."
+        onkeyup="filterList()"
+    >
+
+    <!-- Danh sách -->
+    <ul id="my-list">
+        <li>Táo</li>
+        <li>Mận</li>
+        <li>Cam</li>
+        <li>Quýt</li>
+        <li>Mít</li>
+    </ul>
+
+    <script>
+        function filterList() {
+            // Lấy nội dung người dùng nhập
+            const filter = document
+                .getElementById("search")
+                .value
+                .toUpperCase();
+
+            // Lấy tất cả thẻ li
+            const list = document
+                .getElementById("my-list")
+                .getElementsByTagName("li");
+
+            // Duyệt từng li
+            for (let i = 0; i < list.length; i++) {
+                const text = list[i].textContent || list[i].innerText;
+
+                // Kiểm tra có chứa từ khóa không
+                list[i].style.display =
+                    text.toUpperCase().indexOf(filter) > -1
+                        ? ""
+                        : "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
